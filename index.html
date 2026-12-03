@@ -283,7 +283,7 @@
     <div class="bloco-cases">
       <p class="kicker">Concluídos</p>
       <h2 class="titulo">Cases <span class="hl">de sucesso</span></h2>
-      <p class="intro">Contratos fechados que saíram do pipeline e seguem como projeto em andamento.
+      <p class="intro">Contratos fechados e parcerias em operação que saíram do pipeline e seguem como projeto em andamento.
          Não contam nos números nem na matriz.</p>
       <div class="cases-lista" id="cases-lista"></div>
     </div>
@@ -317,7 +317,8 @@ const REVISOES = [
   { rev:"2.2", data:"2026-11-12", nota:"Grupo Comolatti / Questar e Detronics movidas para a caixa de espera" },
   { rev:"2.3", data:"2026-11-12", nota:"Century: contrato concluído, movida para cases de sucesso" },
   { rev:"2.4", data:"2026-11-12", nota:"Leandro Gaunszer removido: a demanda não existe mais" },
-  { rev:"2.5", data:"2026-11-12", nota:"Nova matriz e radar de novos negócios; Apeltrys entra; Fauna Tech (antes JavaStreak), Plataforma de RH, CRM da Subway, Pro Score e Elsys atualizados; TOTVS e Marco Polo em espera" }
+  { rev:"2.5", data:"2026-11-12", nota:"Nova matriz e radar de novos negócios; Apeltrys entra; Fauna Tech (antes JavaStreak), Plataforma de RH, CRM da Subway, Pro Score e Elsys atualizados; TOTVS e Marco Polo em espera" },
+  { rev:"2.6", data:"2026-12-03", nota:"Sky entra; Apeltrys em operação (cases); Pro Score em espera; Telespazio, IUH, CRM da Subway, Plataforma de RH, Fauna Tech e Elsys atualizados" }
 ];
 
 /* =================================================================
@@ -355,12 +356,18 @@ const NIV_GAN = { alto:"Alto", medioalto:"Médio/alto", medio:"Médio", baixo:"B
 
 const OPORTUNIDADES = [
   {
-    id:"apeltrys", nome:"Apeltrys", tipo:"Parceria · desenvolvimento de CRM", esf:"alto", gan:"alto", prazo:"medio", estagio:2,
-    situacao:"Parceria de desenvolvimento já em andamento: um CRM para montar o funil comercial e apoiar a compra de ISPs, entre outras frentes.",
-    crit:[1,0,0],
-    critNotas:["Parceria de desenvolvimento em andamento","Formalização ainda não registrada",""],
-    passo:{ok:false, txt:"Definir o próximo marco da parceria"},
-    proxima:"Definir com a Apeltrys o escopo da primeira entrega do CRM (funil e compra de ISPs) e formalizar a parceria por escrito: o que cada lado entrega e como a receita se divide."
+    id:"sky", nome:"Sky", tipo:"Cliente · credenciamento e POC no RS e em SC", esf:"medio", gan:"baixo", prazo:"curto", estagio:2,
+    situacao:"Conversa feita com a Sky. A NOVALE já enviou toda a documentação de credenciamento e fez o cadastro no portal deles. O próximo passo é pegar ordens do Rio Grande do Sul e de Santa Catarina para uma POC inicial. O ganho é baixíssimo, mas a POC serve para dar início ao negócio.",
+    crit:[1,1,0.5],
+    critNotas:["Interesse confirmado na conversa com a Sky","Documentação de credenciamento enviada","Cadastro no portal feito; credenciamento em andamento"],
+    passo:{ok:false, txt:"Pegar ordens do RS e de SC para a POC"},
+    proxima:"Concluir o credenciamento e pegar as primeiras ordens do Rio Grande do Sul e de Santa Catarina para a POC. Com os resultados da POC, avaliar se vale ampliar a operação e rever o ganho esperado."
+  },
+  {
+    id:"apeltrys", concluido:true, fechado:"3 dez 2026", selo:"Em operação", nome:"Apeltrys", tipo:"Parceria · CRM e prospecção de parceiros · ganho por comissão", esf:"alto", gan:"alto", prazo:"medio", estagio:7,
+    situacao:"A operação já está rodando. A parceria envolve um CRM para montar o funil comercial e apoiar a compra de ISPs, e agora a frente está na prospecção de parceiros. A NOVALE ganha por comissionamento: quando um negócio é fechado, a NOVALE recebe.",
+    passo:{ok:true, txt:"Em operação: prospecção de parceiros, com ganho por comissão"},
+    proxima:"Manter a prospecção de parceiros ativa e acompanhar os negócios fechados, registrando as comissões recebidas para medir o resultado da parceria."
   },
   {
     id:"detronics", espera:true, desde:"12 nov 2026", nome:"Detronics", tipo:"Parceria · medidor de pasto com sensor de luminosidade", esf:"alto", gan:"medioalto", prazo:"medio", estagio:2,
@@ -372,38 +379,38 @@ const OPORTUNIDADES = [
   },
   {
     id:"telespazio", nome:"Telespazio", tipo:"Cliente · RFP em andamento", esf:"alto", gan:"alto", prazo:"curto", estagio:5,
-    situacao:"A NOVALE já está participando da RFP: a proposta e a documentação da empresa foram enviadas, e a Telespazio já voltou com alguns questionamentos, o que mostra que a análise está avançada. Aguardando o retorno sobre a proposta. O esforço é alto porque, se avançar, o projeto vai exigir a mobilização de toda a equipe.",
+    situacao:"A NOVALE está participando da RFP: a proposta e a documentação da empresa foram enviadas, e a Telespazio já fez questionamentos. Depois disso, eles pediram um novo prazo. Em 2 dez a NOVALE enviou um e-mail cobrando o retorno, ainda sem resposta. O esforço é alto porque, se avançar, o projeto vai exigir a mobilização de toda a equipe.",
     crit:[0.5,0,0],
-    critNotas:["Proposta e documentação enviadas; a Telespazio já fez questionamentos","Depende do retorno da Telespazio sobre a proposta","Minuta ainda não enviada"],
-    passo:{ok:false, txt:"Aguardando o retorno da Telespazio sobre a proposta da RFP"},
-    proxima:"Aguardar o retorno da Telespazio sobre a proposta e responder rapidamente a novos questionamentos. Em paralelo, planejar a mobilização da equipe para o caso de a proposta avançar, para chegar à negociação final já com o time e o cronograma definidos."
+    critNotas:["Proposta e documentação enviadas; a Telespazio pediu um novo prazo","Depende do retorno da Telespazio sobre a proposta","Minuta ainda não enviada"],
+    passo:{ok:false, txt:"Aguardando o retorno da Telespazio; cobrança por e-mail enviada em 2 dez"},
+    proxima:"Aguardar o retorno da Telespazio e, se não houver resposta nos próximos dias, fazer uma nova cobrança pedindo a data prevista para a decisão. Em paralelo, manter planejada a mobilização da equipe para o caso de a proposta avançar."
   },
   {
     id:"subway", nome:"CRM da Subway", tipo:"Desenvolvimento · contato Anna Rafaela", esf:"medio", gan:"medio", prazo:"curto", estagio:4,
-    obsEtapa:"Projeto de desenvolvimento: o estágio reflete a frente comercial, enquanto o CRM já está em teste com o cliente.",
-    situacao:"O desenvolvimento do CRM está em cerca de 80% e segue em fase de teste com a Anna Rafaela. O próximo movimento é migrar o projeto para o time de desenvolvimento da NOVALE, que começa agora.",
+    obsEtapa:"Projeto de desenvolvimento: o estágio reflete a frente comercial, enquanto o CRM já funciona em formato de POC.",
+    situacao:"O CRM está funcionando, mas ainda no formato de POC. Falta passar o projeto para o time de software da NOVALE fazer o desenvolvimento real.",
     crit:[1,0,0],
-    critNotas:["CRM em 80% e em teste pela Anna Rafaela","Modelo comercial ainda não discutido",""],
-    passo:{ok:true, txt:"Migração do projeto para o time de desenvolvimento da NOVALE, começando agora"},
-    proxima:"Migrar o projeto para o time de desenvolvimento da NOVALE e concluir os 20% restantes. Com a ferramenta estável, propor o escopo final e o modelo comercial."
+    critNotas:["CRM funcionando em formato de POC","Modelo comercial ainda não discutido",""],
+    passo:{ok:false, txt:"Passar a POC para o time de software fazer o desenvolvimento real"},
+    proxima:"Passar a POC para o time de software da NOVALE e definir o cronograma do desenvolvimento real. Com isso encaminhado, propor o escopo final e o modelo comercial à Subway."
   },
   {
-    id:"rh", nome:"Plataforma de RH", tipo:"Daniela (Gegers) · CRM de RH", esf:"medio", gan:"medio", prazo:"medio", estagio:2,
+    id:"rh", nome:"Plataforma de RH", tipo:"Daniela (Gegers) · CRM de RH", esf:"medio", gan:"medio", prazo:"curto", estagio:2,
     obsEtapa:"Projeto de desenvolvimento conjunto; o estágio reflete a formalização da parceria, que ainda não aconteceu.",
-    situacao:"CRM de RH desenvolvido em parceria com a Dani (Daniela), da Gegers, com cerca de 80% concluído. A NOVALE desenvolve a ferramenta e a Daniela traz o conceito e usa a plataforma alimentando-a com dados, o que funciona como teste. A previsão é começar a rodar na segunda quinzena de novembro, mais para a última semana do mês.",
+    situacao:"A plataforma, desenvolvida em parceria com a Dani (Daniela), da Gegers, está praticamente concluída. Agora começa a fase comercial: oferecer a plataforma e vender para os primeiros clientes.",
     crit:[1,0,0],
-    critNotas:["Desenvolvimento conjunto em 80%","Responsabilidades ainda não formalizadas por escrito",""],
-    passo:{ok:true, txt:"Início da operação da plataforma na última semana de novembro"},
-    proxima:"Concluir os 20% restantes e colocar a plataforma para rodar na última semana de novembro. Antes da segunda fase, registrar por escrito o que cabe à NOVALE e o que cabe à Daniela."
+    critNotas:["Plataforma praticamente concluída","Responsabilidades e divisão de receita ainda não formalizadas por escrito",""],
+    passo:{ok:false, txt:"Iniciar a oferta e a venda da plataforma"},
+    proxima:"Definir com a Daniela como será a venda (preço, quem oferta e como a receita se divide), registrar o combinado por escrito e começar a oferecer a plataforma aos primeiros clientes."
   },
   {
     id:"faunatech", nome:"Fauna Tech", tipo:"Produto próprio · antes Aplicativo JavaStreak", esf:"medio", gan:"alto", prazo:"longo", estagio:2,
     obsEtapa:"Produto próprio: o estágio reflete a frente comercial de lançamento, enquanto o desenvolvimento segue com o time interno.",
-    situacao:"O aplicativo, antes chamado JavaStreak, agora se chama Fauna Tech. O perfil de caçador está com cerca de 90% do desenvolvimento. Já há um influenciador contratado para o lançamento, e o app está em fase de teste, com conteúdo sendo gravado e publicado.",
+    situacao:"O aplicativo, antes chamado JavaStreak, agora se chama Fauna Tech. O desenvolvimento está em cerca de 80%. Já há um influenciador contratado para o lançamento, e o app está em fase de teste, com conteúdo sendo gravado e publicado.",
     crit:[1,1,1],
     critNotas:["Influenciador engajado no lançamento","Contratação do influenciador acertada","Influenciador contratado; conteúdo em gravação e publicação"],
     passo:{ok:true, txt:"Testes e produção de conteúdo com o influenciador, rumo ao lançamento"},
-    proxima:"Concluir os 10% restantes do perfil de caçador, fechar os testes e definir a data de lançamento com o influenciador, mantendo a produção de conteúdo até lá."
+    proxima:"Concluir os 20% restantes do desenvolvimento, fechar os testes e definir a data de lançamento com o influenciador, mantendo a produção de conteúdo até lá."
   },
   {
     id:"century", concluido:true, fechado:"12 nov 2026", nome:"Century", tipo:"Cliente · Grupo Century · contatos Anne e Thiago", esf:"baixo", gan:"medioalto", prazo:"curto", estagio:7,
@@ -422,19 +429,19 @@ const OPORTUNIDADES = [
   },
   {
     id:"iuh", nome:"IUH (Expansão)", tipo:"Expansão de conta · contato Felipe (antes Evandro Prieto)", obsEtapa:"Etapa de NDA considerada cumprida pela relação contratual já existente com a IUH (a confirmar).", esf:"medio", gan:"medioalto", prazo:"curto", estagio:5,
-    situacao:"Visita realizada na IUH em 20 out, em Uberlândia, com a proposta atualizada e enviada em seguida. O Felipe respondeu de forma negativa à proposta. A NOVALE vai responder por e-mail concedendo mais um desconto, para tentar destravar a negociação.",
+    situacao:"Depois da visita de 20 out e da proposta revisada com desconto, a negociação aguarda o retorno do Laerte ao Leandro, para saber se a IUH vai fechar alguma coisa.",
     crit:[0.5,0,0],
-    critNotas:["Proposta discutida e recusada pelo Felipe nas condições atuais","Novo desconto em preparação","Minuta ainda não enviada"],
-    passo:{ok:true, txt:"Responder ao Felipe com o novo desconto até sexta, 30 out"},
-    proxima:"Responder ao Felipe até sexta (30 out) com a proposta revisada e o desconto adicional. Se a recusa persistir, entender qual é o ponto que trava (preço, escopo ou prazo) antes de uma terceira rodada."
+    critNotas:["Proposta revisada enviada; aguardando posição da IUH","Depende do retorno do Laerte","Minuta ainda não enviada"],
+    passo:{ok:false, txt:"Aguardando o retorno do Laerte ao Leandro"},
+    proxima:"Acompanhar com o Leandro o retorno do Laerte. Se houver interesse, fechar o escopo e enviar a minuta; se a resposta for negativa, entender o ponto que trava (preço, escopo ou prazo) antes de uma nova rodada."
   },
   {
-    id:"proscore", nome:"Pro Score", tipo:"Parceria · CRM para venda conjunta", esf:"alto", gan:"medio", prazo:"longo", estagio:3,
-    situacao:"NDA assinado. A parceria funciona em duas vias: a NOVALE pode vender os produtos da Pro Score, e a Pro Score indica a NOVALE como desenvolvedora aos seus parceiros. Agora a NOVALE vai analisar como seguir e quer propor a montagem de um CRM para vender em parceria com a Pro Score. Há uma reunião prevista para a semana que vem, aguardando o convite.",
+    id:"proscore", espera:true, desde:"3 dez 2026", nome:"Pro Score", tipo:"Parceria · CRM para venda conjunta", esf:"alto", gan:"medio", prazo:"longo", estagio:3,
+    situacao:"NDA assinado e reunião realizada, mas os modelos de negócio conversados não se encaixaram, e a parceria não avançou. A avaliação atual é de pouca chance de seguir. Em 3 dez a frente foi movida para a caixa de espera.",
     crit:[0.5,0,0],
     critNotas:["Reunião prevista para a semana que vem; aguardando o convite","",""],
-    passo:{ok:true, txt:"Reunião com a Pro Score na semana que vem (aguardando o convite)"},
-    proxima:"Confirmar a reunião da semana que vem e chegar a ela com a proposta de um CRM para venda em parceria: o que cada lado entrega, quem vende e como a receita se divide."
+    passo:{ok:false, txt:"Suspensa; retomar se surgir um modelo de negócio que funcione para os dois lados"},
+    proxima:"Retomar apenas se surgir um modelo de negócio claro para os dois lados, por exemplo um cliente ou projeto concreto em comum. Até lá, manter só o relacionamento."
   },
   {
     id:"marcopolo", espera:true, desde:"12 nov 2026", tangManual:8, nome:"Marco Polo Nova Telecom", tipo:"Mari · Andreia · desenvolvimento de CRM", esf:"alto", gan:"medio", prazo:"longo", estagio:0,
@@ -503,11 +510,11 @@ const OPORTUNIDADES = [
   },
   {
     id:"elsys", tangManual:15, nome:"Elsys", tipo:"Cliente · contatos Cláudio e Alex Fernandes", esf:"alto", gan:"medio", prazo:"longo", estagio:1,
-    situacao:"Reunião agendada para 17 nov, às 9h30, com o Cláudio, para entender onde há oportunidade de a NOVALE trabalhar com a Elsys. O Alex Fernandes, que já nos visitou, segue como contato.",
+    situacao:"O Cláudio ficou de apresentar a operação dele e as oportunidades que tem, para avaliarmos uma parceria com a Viasat ou com a NOVALE. Em 3 dez, pela manhã, a NOVALE mandou nova mensagem pedindo a retomada da conversa. Aguardando o retorno.",
     crit:[0,0.5,0],
-    critNotas:["Oportunidades a mapear na reunião com o Cláudio","Cláudio e Alex Fernandes; decisor a confirmar",""],
-    passo:{ok:true, txt:"Reunião com o Cláudio em 17 nov, às 9h30"},
-    proxima:"Na reunião de 17 nov com o Cláudio, entender onde há oportunidade, quem decide e em que prazo. Depois dela, revisar o esforço, o ganho e o horizonte da Elsys."
+    critNotas:["Oportunidades a apresentar pelo Cláudio (Viasat ou NOVALE)","Cláudio e Alex Fernandes; decisor a confirmar",""],
+    passo:{ok:false, txt:"Aguardando o retorno do Cláudio; mensagem enviada em 3 dez"},
+    proxima:"Com o retorno do Cláudio, marcar a apresentação da operação dele e sair dela com as oportunidades mapeadas, quem decide e em que prazo. Depois, revisar o esforço, o ganho e o horizonte da Elsys."
   },
 ];
 
@@ -592,7 +599,7 @@ function cardHTML(o){
   const etapa = ETAPAS[o.estagio];
   const proxEst = o.estagio < 7 ? ETAPAS[o.estagio + 1].nome : "Projeto em execução";
   const tags = [
-    o.concluido ? `<span class="tag th-curto">Contrato concluído em ${o.fechado} · case de sucesso</span>` :
+    o.concluido ? `<span class="tag th-curto">${o.selo ? `${o.selo} desde` : "Contrato concluído em"} ${o.fechado} · case de sucesso</span>` :
     o.espera ? `<span class="tag th-espera">Em espera desde ${o.desde}</span>`
              : `<span class="tag th-${o.prazo}">${HORIZONTES[o.prazo].nome} · ${HORIZONTES[o.prazo].sub}</span>`,
     o.esf && o.gan ? `<span class="tag">Esforço ${NIV_ESF[o.esf].toLowerCase()} · ganho ${NIV_GAN[o.gan].toLowerCase()}</span>` : "",
@@ -606,7 +613,7 @@ function cardHTML(o){
       <div><h3>${o.nome}</h3><div class="tags">${tags}</div></div>
       ${o.espera ? "" : `<div class="tangi">
         <div class="pct" style="color:${cor}">${p}%</div>
-        <div class="niv">${o.concluido ? "Contrato assinado" : `Tangibilidade ${nv.toLowerCase()} · ${typeof o.tangManual === "number" ? "definida pelo responsável comercial" : `faixa da etapa ${etapa.faixa[0]}–${etapa.faixa[1]}%`}`}</div>
+        <div class="niv">${o.concluido ? (o.selo || "Contrato assinado") : `Tangibilidade ${nv.toLowerCase()} · ${typeof o.tangManual === "number" ? "definida pelo responsável comercial" : `faixa da etapa ${etapa.faixa[0]}–${etapa.faixa[1]}%`}`}</div>
         <div class="barra"><i style="width:${p}%;background:${cor}"></i></div>
       </div>`}
     </div>
@@ -653,10 +660,10 @@ janela.addEventListener("close", () => { try { history.replaceState(null, "", lo
 janela.addEventListener("click", e => { if (e.target === janela || e.target.closest("[data-fechar]")) fecha(); });
 document.getElementById("cases-lista").innerHTML = CONCLUIDAS.length
   ? CONCLUIDAS.map(o => `<button type="button" class="case" data-op="${o.id}">
-      <span class="case-selo">✓ Contrato concluído</span>
+      <span class="case-selo">✓ ${o.selo || "Contrato concluído"}</span>
       <b>${o.nome}</b>
       <span class="case-tipo">${o.tipo}</span>
-      <span class="case-data">Fechado em ${o.fechado} · ${o.passo ? o.passo.txt : ""}</span>
+      <span class="case-data">${o.selo ? "Desde" : "Fechado em"} ${o.fechado} · ${o.passo ? o.passo.txt : ""}</span>
     </button>`).join("")
   : `<p class="vazio">Nenhum contrato concluído ainda.</p>`;
 document.getElementById("cases-lista").addEventListener("click", e => {
